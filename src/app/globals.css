@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-navy: #141b34;
+  --color-electric: #485bff;
+  --color-lavender: #e8e5ff;
+  --color-ice: #e1f3ff;
+  --color-mint: #bdeedc;
+  --color-warm: #f8f9fc;
+  --color-coral: #ff795b;
+  --color-muted: #5b6178;
+  --color-line: #e4e6ef;
+
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-sheet: sheet-up 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-drawer: drawer-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade-in 0.22s ease-out both;
+  --animate-pop: pop-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    70%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background: var(--color-warm);
+    color: var(--color-navy);
+  }
+
+  button,
+  a,
+  select,
+  input,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select,
+  summary,
+  input[type="range"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-display text-[15px] font-semibold whitespace-nowrap transition duration-200 active:scale-[.97] disabled:pointer-events-none disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply bg-electric text-white hover:bg-navy;
+  }
+  .btn-dark {
+    @apply bg-navy text-white hover:bg-electric;
+  }
+  .btn-ghost {
+    @apply border border-navy/15 bg-white text-navy hover:border-navy;
+  }
+  .btn-sm {
+    @apply h-10 px-4 text-sm;
+  }
+  .icon-btn {
+    @apply relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy transition hover:bg-lavender;
+  }
+  .eyebrow {
+    @apply font-display text-[13px] font-semibold tracking-[0.16em] text-electric uppercase;
+  }
+  .field {
+    @apply h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-navy transition outline-none placeholder:text-muted focus:border-electric focus:shadow-[0_0_0_3px_rgba(72,91,255,.2)];
+  }
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-12;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
